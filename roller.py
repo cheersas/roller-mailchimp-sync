@@ -33,4 +33,4 @@ def venue_today():
     """Today's date in the venue's timezone (VENUE_TIMEZONE, default UTC).
     Roller interprets API dates in the venue's timezone."""
     from zoneinfo import ZoneInfo
-    return datetime.now(ZoneInfo(os.environ.get("VENUE_TIMEZONE", "UTC"))).date()
+    return datetime.now(ZoneInfo(os.environ.get("VENUE_TIMEZONE") or "UTC")).date()

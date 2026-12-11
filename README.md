@@ -1,5 +1,7 @@
 # Roller → Mailchimp managed sync
 
+**Open-source alternative to the Smart Segments ROLLER Connector for Mailchimp.**
+
 An unofficial tool that connects a venue's ROLLER booking system to Mailchimp, so
 follow-up and birthday emails go out on their own.
 
@@ -32,11 +34,37 @@ any host that can run a Python script on a schedule will work.
 New guests are added to Mailchimp as **subscribed**. Only use this if your
 booking process collects permission to send marketing emails.
 
-## Setup
+## Install
 
-This repository is a repeatable, single-client deployment template. One Railway
-service runs the booking and birthday syncs once per day. It has no database,
-dashboard, or client-specific values in the code.
+Each venue runs its own copy. There's no database or dashboard, and no
+venue-specific values in the code: everything is set with environment variables
+(listed in [`.env.example`](.env.example)).
+
+**Option A: Railway (recommended).** Follow [Deploy on Railway](#deploy-on-railway)
+below. Railway runs it once a day for you.
+
+**Option B: your own server or computer.** Needs Python 3.11+.
+
+```bash
+git clone https://github.com/cheersas/roller-mailchimp-sync.git
+cd roller-mailchimp-sync
+pip install -r requirements.txt
+cp .env.example .env   # then fill in your values
+```
+
+Run it once to test:
+
+```bash
+set -a; . ./.env; set +a; python3 run.py
+```
+
+To run it daily at 09:00, add this line with `crontab -e`:
+
+```
+0 9 * * * cd /path/to/roller-mailchimp-sync && set -a && . ./.env && set +a && python3 run.py
+```
+
+Then complete the ROLLER and Mailchimp setup in [`ONBOARDING.md`](ONBOARDING.md).
 
 ## ROLLER API access required
 
@@ -45,7 +73,7 @@ venue must have API access enabled and provide an API client ID and secret befor
 the deployment can import bookings. API access is separate from an ordinary
 ROLLER Venue Manager login; see [`ONBOARDING.md`](ONBOARDING.md) for setup.
 
-## Deploy a new client
+## Deploy on Railway
 
 1. Fork or copy this repository into the client's private GitHub repository.
 2. Create a Railway project from that repository.
@@ -102,4 +130,4 @@ MIT. See [`LICENSE`](LICENSE).
 
 ## Disclaimer
 
-This is an independent, community project. It is not affiliated with, endorsed by, or supported by ROLLER or Mailchimp (Intuit). ROLLER and Mailchimp are trademarks of their respective owners. For help with your ROLLER or Mailchimp account, contact their support directly.
+This is an independent, community project. It is not affiliated with, endorsed by, or supported by ROLLER, Mailchimp (Intuit) or Smart Segments. ROLLER, Mailchimp and Smart Segments are trademarks of their respective owners. For help with your ROLLER or Mailchimp account, contact their support directly.

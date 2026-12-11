@@ -1,5 +1,39 @@
 # Roller → Mailchimp managed sync
 
+An unofficial tool that connects a venue's ROLLER booking system to Mailchimp, so
+follow-up and birthday emails go out on their own.
+
+## What it does
+
+Once a day, it:
+
+- **Adds today's guests to Mailchimp.** Everyone who booked a visit through
+  ROLLER is added to (or updated in) your Mailchimp audience with their visit
+  date. Mailchimp can then email them the next day, for example to ask for a
+  Google review.
+- **Sends birthday offers.** It finds people in your Mailchimp audience with a
+  birthday in the next two weeks, creates a unique discount code for each one in
+  ROLLER, and hands it to Mailchimp to email out.
+
+You write the emails once in Mailchimp. After that, nobody has to export
+spreadsheets or copy discount codes by hand.
+
+## Who it's for
+
+- **Venues that use ROLLER**, such as trampoline parks, play centres, attractions
+  and leisure venues, and want automatic post-visit and birthday emails in Mailchimp.
+- **Agencies or freelancers** who set this up for venue clients. Each venue gets
+  its own copy and its own credentials.
+
+You'll need ROLLER API access (a paid ROLLER add-on), a Mailchimp account, and
+somewhere to run it daily. It's set up for [Railway](https://railway.app), but
+any host that can run a Python script on a schedule will work.
+
+New guests are added to Mailchimp as **subscribed**. Only use this if your
+booking process collects permission to send marketing emails.
+
+## Setup
+
 This repository is a repeatable, single-client deployment template. One Railway
 service runs the booking and birthday syncs once per day. It has no database,
 dashboard, or client-specific values in the code.
